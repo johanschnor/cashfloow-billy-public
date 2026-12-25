@@ -6,9 +6,24 @@
 
 It runs on your own computer with your own Billy access token, and only reads: nothing is ever written to Billy.
 
-**No longer for sale.** If you have already bought it, it keeps working: [guide](https://johanschnor.github.io/cashfloow-billy/)
+**Free and open source (MIT).** **[Download for Claude Desktop](https://github.com/johanschnor/cashfloow-billy-public/releases/latest/download/cashfloow-billy.mcpb)** · [Product page and guide](https://johanschnor.github.io/cashfloow-billy/)
 
-> This repository has no source code. Cashfloow for Billy is closed source and was sold as a `.mcpb` extension with a personal licence key. It builds on [Cashfloow](https://github.com/johanschnor/cashfloow), which is open source and free for e-conomic.
+It builds on [Cashfloow](https://github.com/johanschnor/cashfloow), which is the same for e-conomic. The tests run against a simulated Billy, so compare the first figures with your own books and open an issue (without customer data) if something differs.
+
+## Get started
+
+1. In Billy, go to **Settings → Access tokens → Create access token** and copy the token.
+2. Download [cashfloow-billy.mcpb](https://github.com/johanschnor/cashfloow-billy-public/releases/latest/download/cashfloow-billy.mcpb), double-click it, and paste the token into the extension's field, never into the chat.
+3. Ask: *"Will we run out of money before summer? Use Billy."*
+
+Any other MCP client (Node.js 18+): clone this repository, run `npm install`, and start `node mcp-server.js` with `BILLY_ACCESS_TOKEN` set. `CASHFLOOW_LANG=en` gives English.
+
+## Privacy
+
+- **Private persons are hidden from the start.** Claude sees `[[PERSON_1]]` instead of the name, and you can ask on with the code. Companies keep their names. Billy's own mark for private persons is used; without it, the CVR number and the name decide, which can be wrong. Turn it off with `CASHFLOOW_PRIVACY=off` or in the extension's settings.
+- **Read-only.** Nothing is created, changed or deleted in Billy.
+- **No middleman.** Data goes from Billy to your computer, and the finished analyses go to Claude.
+- **Local log.** `~/.cashfloow/audit.jsonl` shows when each tool was called and how many values were hidden, never the values. Turn it off with `CASHFLOOW_AUDIT_LOG=off`.
 
 ## What it does
 
@@ -43,5 +58,9 @@ Tool names are Danish by default; tick *English* in the extension's settings for
 
 - Claude Desktop on Mac or Windows
 - A company in Billy and an access token from Billy (Settings → Access tokens)
+
+## Development
+
+`npm install`, then `npm run build:mcpb`, which writes `dist/cashfloow-billy.mcpb`.
 
 Not affiliated with, endorsed by or developed by Billy or Shine. Questions: contact.offlist@gmail.com

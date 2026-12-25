@@ -2,15 +2,19 @@
   "manifest_version": "0.3",
   "name": "cashfloow-billy",
   "display_name": "Cashfloow for Billy",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Likviditetsprognose, kunder der binder penge, salgsprognoser og afvigelser ud fra dit regnskab i Billy.",
-  "long_description": "Cashfloow for Billy giver Claude færdige analyser af regnskabet i Billy i stedet for rå data: likviditetsprognose 13 uger frem med risiko, hvilke kunder der binder penge og er blevet langsommere til at betale, salgsprognoser med testede fejlmål, mulige dobbeltfakturaer og usædvanlige beløb, og hvad der skal genbestilles ud fra salget.\n\nLeverandørbetalinger er knyttet til den enkelte regning i Billy, så betalingsdatoerne er præcise. Kører på din egen computer med din egen adgangsnøgle fra Billy og skriver aldrig noget i Billy. Eksempeldata virker uden nøgler.\n\nIkke tilknyttet Billy eller Shine.",
+  "long_description": "Cashfloow for Billy giver Claude færdige analyser af regnskabet i Billy i stedet for rå data: likviditetsprognose 13 uger frem med risiko, hvilke kunder der binder penge og er blevet langsommere til at betale, salgsprognoser med testede fejlmål, mulige dobbeltfakturaer og usædvanlige beløb, og hvad der skal genbestilles ud fra salget.\n\nLeverandørbetalinger er knyttet til den enkelte regning i Billy, så betalingsdatoerne er præcise. Kører på din egen computer med din egen adgangsnøgle fra Billy og skriver aldrig noget i Billy. Gratis og open source (MIT). Privatpersoner er skjult fra start. Eksempeldata virker uden nøgler.\n\nIkke tilknyttet Billy eller Shine.",
   "author": {
-    "name": "Johan Schnor",
+    "name": "johanschnor",
     "url": "https://johanschnor.github.io"
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/johanschnor/cashfloow-billy-public"
+  },
   "homepage": "https://johanschnor.github.io/cashfloow-billy/",
-  "license": "Proprietary",
+  "license": "MIT",
   "icon": "icon.png",
   "keywords": [
     "billy",
@@ -30,25 +34,25 @@
         "${__dirname}/mcp-server.js"
       ],
       "env": {
-        "CASHFLOOW_LICENSE": "${user_config.license_key}",
         "BILLY_ACCESS_TOKEN": "${user_config.billy_access_token}",
-        "CASHFLOOW_LANG": "${user_config.english}"
+        "CASHFLOOW_LANG": "${user_config.english}",
+        "CASHFLOOW_PRIVACY": "${user_config.privacy}"
       }
     }
   },
   "user_config": {
-    "license_key": {
-      "type": "string",
-      "title": "Licensnøgle / Licence key",
-      "description": "Fra købsmailen (begynder med OFL1.). / From the purchase email (starts with OFL1.).",
-      "sensitive": true,
-      "required": true
-    },
     "billy_access_token": {
       "type": "string",
       "title": "Billy-adgangsnøgle / Billy access token",
       "description": "Lav den i Billy under Indstillinger -> Adgangsnøgler. Lad stå tomt for kun eksempeldata. / Create it in Billy under Settings -> Access tokens. Leave empty for sample data only.",
       "sensitive": true,
+      "required": false
+    },
+    "privacy": {
+      "type": "boolean",
+      "title": "Skjul privatpersoner / Hide private persons",
+      "description": "Privatpersoner vises som koder, fx [[PERSON_1]]. Firmanavne vises. / Private persons are shown as codes. Company names are shown.",
+      "default": true,
       "required": false
     },
     "english": {
@@ -67,79 +71,5 @@
     "runtimes": {
       "node": ">=18.0.0"
     }
-  },
-  "tools": [
-    {
-      "name": "virksomhedsoverblik",
-      "description": "Nøgletal for kunder og leverandører plus de vigtigste fund i klart sprog: udestående, forfaldent, andel betalt til tiden, gennemsnitlig forsinkelse, indkøb, leverandørkoncentration og tidlige betalinger. Brug dette først."
-    },
-    {
-      "name": "kunder_der_binder_penge",
-      "description": "Rangerer kunder efter forfaldent beløb, forsinkelse eller udvikling i betalingsadfærd (seneste 6 måneder mod de 6 før). Viser omsætning, andel til tiden, gennemsnitlige dage ift. forfald, udestående og ældste forfaldne faktura."
-    },
-    {
-      "name": "kunde",
-      "description": "Betalingsadfærd og ubetalte fakturaer for én kunde. Navnet behøver ikke være præcist."
-    },
-    {
-      "name": "ubetalte_fakturaer",
-      "description": "Ubetalte kundefakturaer sorteret efter flest dage over forfald, samt fordeling af udestående efter alder. Brug til fx at finde, hvem der skal rykkes."
-    },
-    {
-      "name": "betalingstid_pr_maaned",
-      "description": "Gennemsnitligt antal dage, kunderne har betalt efter forfald, måned for måned de seneste 12 måneder (efter betalingsmåned). Negativ = før forfald."
-    },
-    {
-      "name": "leverandoerer",
-      "description": "Indkøb pr. leverandør og land de seneste 12 måneder, andel af indkøbet, hvor mange dage før eller efter forfald virksomheden selv betaler, og hvad der står ubetalt. Når regnskabet ikke kobler leverandørbetalinger til en bestemt faktura (som i e-conomic), er betalingsdatoerne et skøn (først-ind-først-ud); feltet metode siger hvilket."
-    },
-    {
-      "name": "likviditetsprognose",
-      "description": "Banksaldo uge for uge de næste uger (standard 13): hvornår saldoen er lavest, hvorfor (kunder, leverandører, løn og faste udgifter, moms), og hvad det ville ændre, hvis kunderne betalte til tiden, eller hvis virksomheden betalte leverandørerne på forfaldsdagen i stedet for før. Brug til spørgsmål som \"løber vi tør for penge?\" og \"hvorfor er likviditeten presset?\". Returnerer også alle antagelser; nævn de vigtigste i svaret."
-    },
-    {
-      "name": "salgsprognose",
-      "description": "Prognose for det fakturerede salg måned for måned (standard 6 måneder) med 80 %- og 95 %-intervaller. Flere modeller (naiv, sæsonnaiv, gennemsnit, Holt, Holt-Winters) testes mod hinanden i en backtest med rullende oprindelse, og den mest præcise vælges. Returnerer fejlmål for hver model (WAPE, MAPE, MAE, RMSE, bias, MASE). Brug til \"hvad sælger vi de næste måneder?\", \"hvor præcis er prognosen?\" og \"forecast error\"."
-    },
-    {
-      "name": "likviditetsrisiko",
-      "description": "Sandsynligheden for at banksaldoen kommer under et minimum de næste uger, beregnet med Monte Carlo-simulation (2.000 forløb) ud fra hver kundes egen betalingsadfærd og variationen i salg og indkøb. Giver 80 %-intervaller for saldoen uge for uge, fordelingen af den laveste saldo, hvilke kunder der skaber mest usikkerhed, og hvor præcis prognosen for kundeindbetalinger har været i en backtest (inkl. om intervallerne er kalibrerede). Brug til \"hvor stor er risikoen?\", \"hvor sikker er prognosen?\" og \"hvad er worst case?\"."
-    },
-    {
-      "name": "afvigelser",
-      "description": "Finder det usædvanlige de seneste 90 dage: mulige dobbeltfakturaer (samme modpart og beløb inden for 7 dage), fakturabeløb der afviger markant fra kundens eller leverandørens normale (robust z-score), og åbne fakturaer der er senere end kunden plejer (over kundens 95. percentil). Brug til \"er der noget, der ser forkert ud?\" og ved gennemgang af debitorer og kreditorer."
-    },
-    {
-      "name": "lageroverblik",
-      "description": "Overblik over lageret ud fra varer, beholdning og fakturalinjer: lagerværdi, lagerdage og omsætningshastighed, ABC-analyse (hvilke varer bærer omsætningen), efterspørgselsmønstre (jævn, svingende, sporadisk, klumpet), hvor mange varer der bør bestilles nu, risiko for udsolgt, død beholdning og overlager (bundet kapital), og hvor præcise prognoserne og sikkerhedslagrene har været i en backtest. Brug til \"hvordan står det til med lageret?\", \"binder vi for mange penge på lager?\" og \"hvilke varer sælger?\"."
-    },
-    {
-      "name": "genbestilling",
-      "description": "Hvilke varer der skal bestilles nu, og hvor mange: sikkerhedslager, genbestillingspunkt og økonomisk ordrestørrelse (EOQ) pr. vare ud fra en sæsonjusteret prognose, der er backtestet på salget i leveringstiden. Giver risikoen for at blive udsolgt før en ny levering, hvornår lageret slipper op, hvilke varer der snart skal bestilles, og hvad indkøbet koster samlet (vigtigt for likviditeten). Brug til \"hvad skal vi bestille?\", \"løber vi tør for noget?\" og indkøbsplanlægning."
-    },
-    {
-      "name": "vare",
-      "description": "Alt om én vare: salg uge for uge (seneste 26 uger), efterspørgselsmønster, ABC-klasse, beholdning, sikkerhedslager, genbestillingspunkt, ordrestørrelse og de tre prognosemodellers fejl i backtesten. Søg på varenummer eller en del af navnet."
-    },
-    {
-      "name": "fragtoverblik",
-      "description": "Overblik over webshoppens fragt det seneste år: hvor mange pakker kom til tiden, returrate, anmeldelser, hvad forsinkelser koster i ekstra returneringer, og de vigtigste fund i klart sprog. Brug dette først ved spørgsmål om fragt, levering eller fragtfirmaer."
-    },
-    {
-      "name": "sammenlign_fragtfirmaer",
-      "description": "PostNord, GLS, DAO, Bring m.fl. side om side: andel leveret til tiden, forsinkelse, returrate, anmeldelser, fragtpris og den reelle pris pr. pakke, når ekstra returneringer fra forsinkelser regnes med. Brug til \"hvem er bedst/billigst?\" og \"skal vi skifte fragtfirma?\"."
-    },
-    {
-      "name": "forsinkelsens_effekt",
-      "description": "Hvordan returrate og anmeldelser ændrer sig, når pakken kommer til tiden, 1, 2 eller 3+ dage for sent. Returraten er justeret for produktkategori. Brug til \"betyder forsinkelser noget for vores kunder?\"."
-    },
-    {
-      "name": "fragt_statistik",
-      "description": "Statistiske tests på fragtdata: er forskellen mellem fragtfirmaerne reel (95 %-intervaller, chi²-test, parvise tests mod det bedste firma), hvor meget forsinkelser øger returneringer justeret for produktkategori (logistisk regression med odds ratio), om forsinkede pakker får færre stjerner (Welch t-test), og kontrolkort over ugentlig leveringspræcision, der viser, hvornår et fragtfirma er blevet usædvanligt dårligt. Brug til \"er forskellen signifikant?\", \"kan det være tilfældigt?\" og \"er PostNord blevet dårligere?\"."
-    },
-    {
-      "name": "levering_hvor_og_hvornaar",
-      "description": "Andel leveret til tiden pr. fragtfirma fordelt på region (Hovedstaden, Sjælland, Fyn, Syd-, Midt- og Nordjylland) og afsendelsesdag. Brug til \"hvor er PostNord dårligst?\" eller \"hvilken dag skal vi ikke sende med DAO?\"."
-    }
-  ]
+  }
 }

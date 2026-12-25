@@ -1,21 +1,21 @@
-Cashfloow for Billy - licens / licence
+MIT License
 
-Copyright (c) 2026 Offlist. Alle rettigheder forbeholdes. All rights reserved.
+Copyright (c) 2026 Cashfloow contributors
 
-DANSK
-Licensen gælder for køberen og købers egen virksomhed. Filen og licensnøglen må ikke deles, sælges eller
-lægges offentligt tilgængeligt. Licensnøglen indeholder købers mailadresse.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-Cashfloow for Billy bygger på Cashfloow (https://github.com/johanschnor/cashfloow), som er open source under
-MIT-licensen. Den licens gælder Cashfloow-pakken, ikke Billy-forbindelsen i dette produkt.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-Ikke tilknyttet, godkendt af eller udviklet af Billy eller Shine.
-
-ENGLISH
-The licence covers the buyer and the buyer's own company. The file and the licence key may not be shared, sold
-or made publicly available. The licence key contains the buyer's email address.
-
-Cashfloow for Billy builds on Cashfloow (https://github.com/johanschnor/cashfloow), which is open source under
-the MIT licence. That licence covers the Cashfloow package, not the Billy connector in this product.
-
-Not affiliated with, endorsed by or developed by Billy or Shine.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
