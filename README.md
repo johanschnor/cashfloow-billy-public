@@ -6,9 +6,9 @@
 
 It runs on your own computer with your own Billy access token, and only reads: nothing is ever written to Billy.
 
-**Price: €2 or 15 kr., once.** No subscription. **[Buy in euro](https://buy.stripe.com/cNi6oG0Cu5tjcRd6wFgjC05)** · [Buy in kroner](https://buy.stripe.com/14A4gyfxoaND6sP4oxgjC04) · [Product page and guide](https://johanschnor.github.io/cashfloow-billy/)
+**No longer for sale.** If you have already bought it, it keeps working: [guide](https://johanschnor.github.io/cashfloow-billy/)
 
-> This repository has no source code. Cashfloow for Billy is closed source and sold as a `.mcpb` extension. Right after payment you get the file and a personal licence key, also by email. It builds on [Cashfloow](https://github.com/johanschnor/cashfloow), which is open source and free for e-conomic.
+> This repository has no source code. Cashfloow for Billy is closed source and was sold as a `.mcpb` extension with a personal licence key. It builds on [Cashfloow](https://github.com/johanschnor/cashfloow), which is open source and free for e-conomic.
 
 ## What it does
 
