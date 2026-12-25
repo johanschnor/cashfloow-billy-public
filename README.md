@@ -16,7 +16,21 @@ It builds on [Cashfloow](https://github.com/johanschnor/cashfloow), which is the
 2. Download [cashfloow-billy.mcpb](https://github.com/johanschnor/cashfloow-billy-public/releases/latest/download/cashfloow-billy.mcpb), double-click it, and paste the token into the extension's field, never into the chat.
 3. Ask: *"Will we run out of money before summer? Use Billy."*
 
-Any other MCP client (Node.js 18+): clone this repository, run `npm install`, and start `node mcp-server.js` with `BILLY_ACCESS_TOKEN` set. `CASHFLOOW_LANG=en` gives English.
+**Any other MCP client (Node.js 18+):**
+
+```json
+{
+  "mcpServers": {
+    "cashfloow-billy": {
+      "command": "npx",
+      "args": ["-y", "cashfloow-billy"],
+      "env": { "BILLY_ACCESS_TOKEN": "…", "CASHFLOOW_LANG": "en" }
+    }
+  }
+}
+```
+
+Leave out `CASHFLOOW_LANG` for Danish.
 
 ## Privacy
 
